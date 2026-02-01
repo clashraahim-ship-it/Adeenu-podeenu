@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffe5f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px) rotate(5deg);
+                opacity: 0.5;
+            }
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .heart-1 { left: 10%; top: 20%; animation-delay: 0s; }
+        .heart-2 { right: 15%; top: 30%; animation-delay: 1s; }
+        .heart-3 { left: 20%; bottom: 20%; animation-delay: 2s; }
+        .heart-4 { right: 25%; bottom: 15%; animation-delay: 1.5s; }
+        .heart-5 { left: 50%; top: 10%; animation-delay: 0.5s; }
+
+        /* Main Card */
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: cardAppear 0.8s ease-out;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Icon */
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.1);
+            }
+        }
+
+        /* Main Text */
+        .proposal-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff4757;
+            margin: 30px 0;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+
+        /* Buttons Container */
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            min-height: 80px;
+        }
+
+        /* YES Button */
+        .btn-yes {
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff4757 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 1.5s ease-in-out infinite;
+            transform-origin: center;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(255, 71, 87, 0.3);
+            }
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 15px 40px rgba(255, 71, 87, 0.5);
+            }
+        }
+
+        .btn-yes:hover {
+            animation: pulseHover 0.6s ease-in-out infinite;
+            filter: brightness(1.1);
+        }
+
+        @keyframes pulseHover {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        .btn-yes:active {
+            transform: scale(0.98);
+        }
+
+        /* NO Button */
+        .btn-no {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            background: #f5f5f5;
+            color: #999;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.1s ease;
+            position: absolute;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .btn-no:hover {
+            border-color: #ddd;
+            background: #fafafa;
+        }
+
+        /* Playful Text */
+        .playful-text {
+            font-size: 0.9rem;
+            color: #ff8fab;
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: successAppear 0.6s ease-out;
+        }
+
+        @keyframes successAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .yay-text {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff4757;
+            margin: 20px 0;
+            animation: yayBounce 0.8s ease-in-out;
+        }
+
+        @keyframes yayBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Flower Rain */
+        .flower-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 15px;
+            background: linear-gradient(to bottom, rgba(255, 182, 193, 0.3), rgba(255, 240, 245, 0.3));
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall 3s linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(300px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 40px 25px;
+                border-radius: 25px;
+            }
+
+            .proposal-text {
+                font-size: 1.5rem;
+            }
+
+            .icon {
+                font-size: 3rem;
+            }
+
+            .btn-yes {
+                padding: 15px 40px;
+                font-size: 1rem;
+            }
+
+            .btn-no {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+
+            .buttons-container {
+                gap: 15px;
+                min-height: 70px;
+            }
+
+            .playful-text {
+                font-size: 0.85rem;
+            }
+
+            .yay-text {
+                font-size: 2rem;
+            }
+
+            .flower-container {
+                height: 250px;
+            }
+        }
+
+        /* Initial state - hidden success */
+        .initial-content {
+            display: block;
+        }
+
+        .initial-content.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="floating-heart heart-1">💕</div>
+    <div class="floating-heart heart-2">💖</div>
+    <div class="floating-heart heart-3">💗</div>
+    <div class="floating-heart heart-4">💝</div>
+    <div class="floating-heart heart-5">💘</div>
+
+    <!-- Main Card -->
+    <div class="card">
+        <!-- Initial Content -->
+        <div class="initial-content" id="initialContent">
+            <span class="icon">🐱</span>
+            <div class="proposal-text" id="proposalText">Adeena, will you be my Valentine? 💖</div>
+
+            <div class="buttons-container" id="buttonsContainer">
+                <button class="btn-yes" id="btnYes">💕 YES BUTTON</button>
+                <button class="btn-no" id="btnNo">🙈 NO BUTTON</button>
+            </div>
+
+            <div class="playful-text">'No' seems a bit shy 😼</div>
+        </div>
+
+        <!-- Success Content -->
+        <div class="success-message" id="successMessage">
+            <span class="icon">🎉</span>
+            <div class="yay-text">YAY!!! 💐</div>
+            <div class="flower-container" id="flowerContainer"></div>
+            <div style="font-size: 1.5rem; margin-top: 20px;">You just made me the happiest! 💕</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURATION =====
+        // Change these values to personalize the proposal
+        const CONFIG = {
+            recipientName: "Adeena",
+            flowerGifUrl: "https://media.giphy.com/media/l0HlNaQ9TQUzhJH9u/giphy.gif"
+        };
+
+        const btnYes = document.getElementById("btnYes");
+        const btnNo = document.getElementById("btnNo");
+        const initialContent = document.getElementById("initialContent");
+        const successMessage = document.getElementById("successMessage");
+        const proposalText = document.getElementById("proposalText");
+        const flowerContainer = document.getElementById("flowerContainer");
+        const buttonsContainer = document.getElementById("buttonsContainer");
+
+        // Update proposal text with recipient name
+        proposalText.textContent = `${CONFIG.recipientName}, will you be my Valentine? 💖`;
+
+        // YES Button Click Handler
+        btnYes.addEventListener("click", function() {
+            initialContent.classList.add("hidden");
+            successMessage.classList.add("show");
+            createFlowerRain();
+            createConfetti();
+            playProposalSuccessAnimation();
+        });
+
+        // NO Button Hover - Escape cursor
+        btnNo.addEventListener("mouseenter", function(e) {
+            const randomX = Math.random() * (buttonsContainer.offsetWidth - 150);
+            const randomY = Math.random() * (buttonsContainer.offsetHeight - 50);
+
+            btnNo.style.position = "absolute";
+            btnNo.style.left = randomX + "px";
+            btnNo.style.top = randomY + "px";
+        });
+
+        // Prevent NO button click
+        btnNo.addEventListener("click", function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Create Flower Rain Animation
+        function createFlowerRain() {
+            const flowers = ["🌸", "🌺", "🌻", "🌷", "🌹", "💐"];
+            const flowerCount = 15;
+
+            for (let i = 0; i < flowerCount; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement("div");
+                    flower.className = "flower";
+                    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.left = Math.random() * 100 + "%";
+                    flower.style.fontSize = (1 + Math.random() * 1.5) + "rem";
+                    flower.style.animationDuration = (2 + Math.random() * 2) + "s";
+                    flower.style.animationDelay = Math.random() * 0.5 + "s";
+
+                    flowerContainer.appendChild(flower);
+
+                    setTimeout(() => flower.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        // Create Confetti Effect
+        function createConfetti() {
+            const confettiPieces = ["🎉", "✨", "💖", "🎊", "💕", "🌟"];
+            const confettiCount = 20;
+
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement("div");
+                    confetti.className = "confetti";
+                    confetti.textContent = confettiPieces[Math.floor(Math.random() * confettiPieces.length)];
+                    confetti.style.left = Math.random() * 100 + "vw";
+                    confetti.style.top = "-50px";
+                    confetti.style.animationDuration = (2 + Math.random() * 1.5) + "s";
+                    confetti.style.animationDelay = Math.random() * 0.3 + "s";
+                    confetti.style.fontSize = (0.8 + Math.random() * 1.2) + "rem";
+
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3500);
+                }, i * 100);
+            }
+        }
+
+        // Play Success Animation
+        function playProposalSuccessAnimation() {
+            // Add some celebratory effects
+            successMessage.style.animation = "successAppear 0.6s ease-out";
+        }
+
+        // Touch support for mobile - prevent button escape on touch
+        if (window.matchMedia("(hover: none)").matches) {
+            btnNo.addEventListener("touchstart", function(e) {
+                e.preventDefault();
+            });
+        }
+    </script>
+</body>
+</html>
